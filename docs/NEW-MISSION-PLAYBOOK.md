@@ -9,10 +9,10 @@
 
 ```
 ทำเว็บแผนที่จุด standby ภารกิจพิเศษของศูนย์เอราวัณ ตาม docs/NEW-MISSION-PLAYBOOK.md
-ใน repo chaithawat-er-work/16december-operation (อ่านไฟล์นั้นก่อน แล้วทำตามหัวข้อ "ขั้นตอนของ Claude")
+ใน repo ems-bangkok/royal-cremation-16Dec2569 (อ่านไฟล์นั้นก่อน แล้วทำตามหัวข้อ "ขั้นตอนของ Claude")
 
 ข้อมูลภารกิจ:
-- repo ปลายทาง (ว่าง, ติดตั้ง Claude GitHub App แล้ว): [owner/ชื่อ-repo]
+- repo ปลายทาง (repo ว่างใน org ems-bangkok): [ems-bangkok/ชื่อ-repo]
 - ลิงก์ Google Sheet: [ลิงก์]  ชื่อแท็บข้อมูล: [จุดจอด]
 - บรรทัดบน (หน่วยงาน · วันที่): [ศูนย์เอราวัณ สำนักการแพทย์ กรุงเทพมหานคร · ประจำวันที่ ...]
 - หัวข้อ (ขึ้นบรรทัดใหม่ด้วย " | "): [...]
@@ -39,8 +39,8 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
   - `og-card-*.html`: ต้นแบบภาพตัวอย่างตอนแชร์ LINE
   - ไลบรารีอยู่ที่ `vendor/` (Leaflet 1.9.4) ฟอนต์อยู่ที่ `fonts/` (เสาชิงช้า)
 - ⚠️ **ณ วันที่เขียน:** มี 2 commit ใน repo motorlance ที่ยัง push ไม่ได้ (GitHub ตอบ 403) คือธีมไว้ทุกข์ + ภาพ header และโหมด demo + การซูมให้พอดีหมุด
-  - ไฟล์ `index.html` ของ repo `16december-operation` build จากโค้ดล่าสุดแล้ว จึงมีความสามารถครบ
-  - **ถ้า repo motorlance ยังไม่มี 2 commit นี้** ให้ใช้ `16december-operation/index.html` เป็นฐาน: คัดลอกไปแล้วแก้แค่ `<title>`/`og:*` และ `config.js` (ดูหัวข้อ 5 ทางลัด)
+  - ไฟล์ `index.html` ของ repo `royal-cremation-16Dec2569` build จากโค้ดล่าสุดแล้ว จึงมีความสามารถครบ
+  - **ถ้า repo motorlance ยังไม่มี 2 commit นี้** ให้ใช้ `royal-cremation-16Dec2569/index.html` เป็นฐาน: คัดลอกไปแล้วแก้แค่ `<title>`/`og:*` และ `config.js` (ดูหัวข้อ 5 ทางลัด)
   - หรือ apply ไฟล์ patch ที่ผู้ใช้เก็บไว้: `0001-Add-mourning-theme...patch`, `0002-Add-demo-mode...patch`
 
 ---
@@ -87,7 +87,9 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
 - `บรรทัดล่าง`
 - `ธีม`
 
-ค่าที่ว่างจะใช้ค่าเริ่มต้นจาก `config.js`
+ค่าที่ว่างจะใช้ค่าเริ่มต้นจาก `config.js` ค่าที่กรอกไว้จะใช้แทน `config.js` เสมอ
+
+⚠️ **ทำสำเนา Sheet จากงานเก่าแล้วต้องแก้หรือล้างแท็บ "ตั้งค่า" ทุกครั้ง** ไม่อย่างนั้นเว็บจะขึ้นธีมและวันที่ของงานเก่า (เคยเกิดกับงาน 16 ธ.ค. ที่ขึ้นธีมลอยกระทงและวันที่ 24 พ.ย.)
 
 **การแชร์ Sheet**
 - เว็บอ่านได้เฉพาะ Sheet ที่ตั้งเป็น **"ทุกคนที่มีลิงก์ ดูได้"**
@@ -117,12 +119,12 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
 ## 4. ขั้นตอนของผู้ใช้ (ศูนย์เอราวัณ)
 
 1. **Sheet:** ทำสำเนา template → ให้ admin กรอกข้อมูล → แชร์ "ทุกคนที่มีลิงก์ ดูได้" (หรือแยก 2 ไฟล์)
-2. **Repo:** สร้าง repo เปล่าบน GitHub
-   - ติดตั้ง Claude GitHub App ให้ repo นั้นที่ https://claude.ai/connect-github (บัญชีเจ้าของ repo เป็นคนทำ)
-   - เพิ่มบัญชีที่ใช้กับ Claude เป็น Collaborator (Write)
+2. **Repo:** สร้าง repo เปล่า (Public) ใน org **ems-bangkok** ที่ https://github.com/organizations/ems-bangkok/repositories/new
+   - ลิงก์เว็บจะเป็น `https://ems-bangkok.github.io/<ชื่อ-repo>/` ตั้งชื่อ repo ให้สื่อถึงงาน เช่น `royal-cremation-16Dec2569`
+   - Claude GitHub App ติดตั้งให้ org แล้วแบบ All repositories จึงไม่ต้องติดตั้งซ้ำ
 3. **เริ่ม chat:** เปิด chat ใหม่ แล้ววาง "ข้อความเริ่ม chat" พร้อมข้อมูล
 4. **เปิดเว็บ:** หลัง Claude push แล้ว ไปที่ **Settings → Pages → Deploy from a branch → `main` / root**
-5. **ตรวจ:** ลิงก์คือ `https://<owner>.github.io/<repo>/` ด้านขวาต้องขึ้นว่า "ข้อมูลจาก Google Sheet · อัปเดตเมื่อ …"
+5. **ตรวจ:** ลิงก์คือ `https://ems-bangkok.github.io/<repo>/` ด้านขวาต้องขึ้นว่า "ข้อมูลจาก Google Sheet · อัปเดตเมื่อ …"
 6. **แชร์:** ส่งลิงก์ใน LINE (หัวข้อและภาพตัวอย่างตั้งไว้แล้ว) ถ้าแก้หัวข้อหลังแชร์ไปแล้ว LINE จะจำภาพเก่า ต้องเปลี่ยน `?v=` ของ og.jpg
 
 ---
@@ -140,7 +142,7 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
    python3 source/assemble.py "$W"
    python3 source/assemble_standalone.py "$W" <repo-ปลายทาง> "https://<owner>.github.io/<repo>/" "<หัวข้อแชร์ LINE>" "<คำบรรยายแชร์>"
    ```
-   **ทางลัด** (ถ้า repo motorlance ไม่มีโค้ดล่าสุด): คัดลอก `index.html`, `vendor/`, `fonts/` จาก repo `16december-operation` แล้วแก้ `<title>`, `og:title`, `og:description`, `og:url`, `og:image` ใน `index.html`
+   **ทางลัด** (ถ้า repo motorlance ไม่มีโค้ดล่าสุด): คัดลอก `index.html`, `vendor/`, `fonts/` จาก repo `royal-cremation-16Dec2569` แล้วแก้ `<title>`, `og:title`, `og:description`, `og:url`, `og:image` ใน `index.html`
 4. **เขียน `config.js`** ใน repo ปลายทาง:
    ```js
    window.STANDBY_CONFIG = {
@@ -158,7 +160,7 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
    - `header.jpg`: ครอบตัดให้ไม่มีลายน้ำ ถ้าเป็นธีมไว้ทุกข์ให้แปลงเป็นขาวดำ (PIL `.convert('L')`)
    - `og.jpg`: ขนาด 1200×630 แก้ข้อความใน `source/og-card-royal-cremation.html` (ธีมไว้ทุกข์ มีภาพ) หรือ `source/og-card-standby.html` (ทั่วไป) แล้วถ่ายด้วย Playwright (ต้องมีไฟล์ฟอนต์ .otf และ header.jpg ในโฟลเดอร์เดียวกัน)
    - ตรวจว่าข้อความไม่ตัดคำผิดที่ (ใช้ `white-space:nowrap` กับบรรทัดยาว)
-6. **หน้าตัวอย่าง (ถ้าขอ):** สร้าง `demo/demo.js` แบบเดียวกับใน repo `16december-operation`
+6. **หน้าตัวอย่าง (ถ้าขอ):** สร้าง `demo/demo.js` แบบเดียวกับใน repo `royal-cremation-16Dec2569`
    - `demo: true` และ `fallback.rows` เป็นข้อมูลจำลอง ลำดับคอลัมน์: ที่ตั้ง, lat, long, หน่วย, ระดับ, ระบุ, เบอร์, เวลา, จากสะพาน, ถึงสะพาน, หมายเหตุ
    - เว้นเบอร์โทรว่าง ไม่ใส่เบอร์ปลอมที่โทรติดได้
    - รัน `assemble_standalone.py` ซ้ำ ระบบจะสร้าง `demo/index.html` ให้เอง (มีป้ายเหลือง "ตัวอย่างหน้าจอ · ข้อมูลจำลอง" และ noindex)
@@ -184,6 +186,8 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
 | `rm -rf $W/*` | ถูก safety check บล็อก ใช้ `rm -rf "${W:?}"` |
 | เซิร์ฟเวอร์ทดสอบเก่ายังรันอยู่ (ได้ไฟล์เก่า) | ใช้ `-c-1` และหยุดเฉพาะ process ที่ตัวเองเปิด |
 | ภาพสื่อมีลายน้ำ / ลิขสิทธิ์ | ครอบตัดลายน้ำออก และแนะนำให้ใช้ภาพทางการ |
+| Sheet ที่ทำสำเนาจากงานเก่า ขึ้นธีม/วันที่ของงานเก่า | แท็บ "ตั้งค่า" ใช้แทน `config.js` ให้แก้หรือล้างค่าในแท็บนั้น |
+| ย้าย repo ไป org อื่น / เปลี่ยนชื่อ repo | ลิงก์ GitHub Pages เก่าใช้ไม่ได้ (ไม่ redirect) ต้องแก้ `og:url`/`og:image` ใน `index.html` และ `demo/index.html` แล้วส่งลิงก์ใหม่ |
 | เบอร์โทรเป็นข้อมูลสาธารณะ | แจ้งผู้ใช้ทุกครั้ง ใส่ได้เฉพาะเบอร์ประจำรถหรือประจำหน่วย |
 
 ---
@@ -193,4 +197,4 @@ admin กรอก Google Sheet ──► เว็บ (GitHub Pages) โหล�
 | ภารกิจ | repo / ลิงก์ | หมายเหตุ |
 |---|---|---|
 | ลอยกระทง 24 พ.ย. 2569 | `chuchubankblanc/motorlance_erawan_2570` → `/loy2569/`, `/standby/` | เป็นแท็บในเว็บ Motorlance หลัก อ่าน Sheet 2 ไฟล์ (admin `1x_jor3…`, สาธารณะ `14doU0…`) |
-| งานพระราชทานเพลิงพระบรมศพ 16 ธ.ค. 2569 | `chaithawat-er-work/16december-operation` → `/` และ `/demo/` | ธีมไว้ทุกข์ ยังรอลิงก์ Sheet จริง (`sheetId` ใน config.js ยังว่าง) |
+| งานพระราชทานเพลิงพระบรมศพ 16 ธ.ค. 2569 | `ems-bangkok/royal-cremation-16Dec2569` → https://ems-bangkok.github.io/royal-cremation-16Dec2569/ และ `/demo/` | ธีมไว้ทุกข์ เชื่อม Sheet จริงแล้ว (ย้ายมาจาก `chaithawat-er-work/16december-operation`) |
