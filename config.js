@@ -3,7 +3,7 @@ window.STANDBY_CONFIG = {
   onlyStandby: true,
   // รหัส Google Sheet: ส่วนที่อยู่ระหว่าง /d/ กับ /edit ในลิงก์ เช่น docs.google.com/spreadsheets/d/รหัส/edit
   // Sheet ต้องแชร์แบบ "ทุกคนที่มีลิงก์ ดูได้"
-  sheetId: '',
+  sheetId: '1Z_qfnas64y5uhJYkru60F3tEjkmdr-nYabwZdhvHWts',
   // ชื่อแท็บใน Sheet: data = ตารางจุดจอด, settings = ตารางตั้งค่า (ไม่มีก็ได้)
   tabs: { data: 'จุดจอด', settings: 'ตั้งค่า' },
   // ภาพ header (ไฟล์ในโฟลเดอร์เดียวกัน)
